@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 ortancasamuray
+# Bu program GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) ile dağıtılır; ayrıntılar: LICENSE.
+# Not: Azra 1-Mini modeli bu lisansa tabi değildir (Apache-2.0, OttomanNLP).
 """Azra 1-Mini 0.8b ile Osmanlıca satır OCR.
 Kullanım: azra-ocr gorsel1.png [gorsel2.png ...]
 Not: Model satır bazlı kırpılmış görseller için eğitildi; tam sayfa verimsizdir.

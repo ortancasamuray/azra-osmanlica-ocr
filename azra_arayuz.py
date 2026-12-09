@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 ortancasamuray
+# Bu program GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) ile dağıtılır; ayrıntılar: LICENSE.
+# Not: Azra 1-Mini modeli bu lisansa tabi değildir (Apache-2.0, OttomanNLP).
 """Azra arabirimi: Osmanlıca belge okuma (OCR) ve günümüz Türkçesine çeviri.
 Tarayıcıda http://127.0.0.1:7860 adresinde açılır (sadece bu bilgisayardan erişilir).
 """
@@ -275,6 +279,11 @@ with gr.Blocks(title="Azra — Osmanlıca OCR") as app:
             gr.Markdown("*Çeviri OCR hatalarını taşır; [okunamadı] işaretli yerler anlamı "
                         "çıkarılamayan kısımlardır. Akademik kullanım için uzman kontrolü gerekir. "
                         "API anahtarı hiçbir yere kaydedilmez, sadece bu oturumda kullanılır.*")
+
+    gr.Markdown("<small>Azra arabirimi © 2026 ortancasamuray — "
+                "[GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html) lisanslı özgür yazılım. "
+                "Azra 1-Mini modeli: Apache-2.0 ([OttomanNLP](https://huggingface.co/OttomanNLP/Azra-1-Mini-0.8b)); "
+                "Kraken: Apache-2.0; qwen3: Apache-2.0.</small>")
 
     oku_btn.click(oku, inputs=dosya, outputs=[galeri, metin, indir1, outdir])
     gec_btn.click(lambda: gr.Tabs(selected="ceviri"), outputs=sekmeler)

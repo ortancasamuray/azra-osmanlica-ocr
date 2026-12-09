@@ -1,4 +1,5 @@
 @echo off
+REM SPDX-License-Identifier: GPL-3.0-only
 chcp 65001 >nul
 title Azra OCR
 echo Azra baslatiliyor, tarayici birazdan acilacak...

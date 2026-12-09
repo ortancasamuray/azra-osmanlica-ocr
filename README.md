@@ -115,28 +115,25 @@ aksi halde transformers internetten ek çekirdek indirmeye çalışıp hata veri
 
 ## Kurulum
 
-### Linux
+### Debian / Ubuntu (önerilen)
 
 ```bash
-git clone https://github.com/ortancasamuray/azra-osmanlica-ocr.git ~/ai/azra
-python3 -m venv ~/ai/azra/venv
-~/ai/azra/venv/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-~/ai/azra/venv/bin/pip install transformers accelerate qwen-vl-utils pillow huggingface_hub gradio anthropic
-~/ai/azra/venv/bin/hf download OttomanNLP/Azra-1-Mini-0.8b --local-dir ~/ai/azra/model
-
-python3 -m venv ~/ai/azra/kraken-venv
-~/ai/azra/kraken-venv/bin/pip install kraken
-
-ollama pull qwen3:14b
-sudo apt install poppler-utils      # pdftoppm
-
-# komutlar (betikler venv Python'u ile çalışmalı)
-mkdir -p ~/.local/bin
-for k in ocr sayfa arayuz; do
-  printf '#!/bin/sh\nexec ~/ai/azra/venv/bin/python ~/ai/azra/azra_%s.py "$@"\n' $k > ~/.local/bin/azra-$k
-  chmod +x ~/.local/bin/azra-$k
-done
+git clone https://github.com/ortancasamuray/azra-osmanlica-ocr.git
+cd azra-osmanlica-ocr
+./kur-debian.sh
 ```
+
+Betik sistem paketlerini (sudo ile), PyTorch'u (NVIDIA kart varsa CUDA'lı), Kraken'i,
+Azra modelini ve isteğe bağlı olarak Ollama + qwen3:14b'yi kurar; `azra-ocr`,
+`azra-sayfa`, `azra-arayuz` komutlarını ve menü/masaüstü kısayolunu oluşturur.
+
+| Seçenek | Anlamı |
+|---|---|
+| `-y` | Tüm sorulara evet |
+| `--ceviri-yok` | Ollama ve qwen3:14b kurulmaz (yalnızca Claude API ile çeviri) |
+| `AZRA_DIR=/yol ./kur-debian.sh` | Kurulum klasörü (varsayılan `~/ai/azra`) |
+
+Debian 12/13 ve Ubuntu 22.04+ için yazılmıştır (Python 3.10+).
 
 ### Windows
 
@@ -165,12 +162,30 @@ ollama rm qwen3:14b
 
 ---
 
-## Lisans ve atıf
+## Lisans
 
-Azra 1-Mini modeli Apache-2.0 lisanslıdır. Kullanırsanız modelin yazarlarına atıf yapın:
+**Bu depodaki kod (arabirim, betikler, kurulum dosyaları) [GNU GPL v3.0](LICENSE)
+lisanslıdır.** Değiştirip dağıtabilirsiniz; dağıttığınız değiştirilmiş sürümler de
+GPL-3.0 ile, kaynak koduyla birlikte sunulmalıdır.
+
+Depo, aşağıdaki bileşenleri **içermez**; kurulum sırasında kendi kaynaklarından indirilir
+ve her biri kendi lisansına tabidir:
+
+| Bileşen | Lisans |
+|---|---|
+| Azra 1-Mini 0.8B modeli (OttomanNLP) | Apache-2.0 — bu projede değiştirilmeden kullanılır |
+| Kraken | Apache-2.0 |
+| qwen3:14b (Alibaba Qwen) | Apache-2.0 |
+| PyTorch | BSD-3-Clause |
+| transformers, Gradio | Apache-2.0 |
+| anthropic (Python SDK) | MIT |
+
+Apache-2.0 lisanslı bileşenler GPL-3.0 ile uyumludur.
+
+## Atıf
+
+Azra modelini kullanırsanız modelin yazarlarına atıf yapın:
 
 > Usta, G., Alpoğlu, O., & Günaydın, F. (2026). *Cross-Lingual Transfer Learning and
 > Autonomous Data Bootstrapping for VLM-Based Ottoman Turkish Handwritten Text Recognition*.
 > Research Square Preprint. https://doi.org/10.21203/rs.3.rs-10418926/v1
-
-Kraken: Apache-2.0. Qwen3: Apache-2.0.

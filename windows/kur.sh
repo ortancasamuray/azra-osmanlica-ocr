@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-only
 # Azra OCR - WSL (Ubuntu) içinde tüm paketleri indirip kurar. KUR.bat tarafından root olarak çalıştırılır.
 set -euo pipefail
 HEDEF=/opt/azra

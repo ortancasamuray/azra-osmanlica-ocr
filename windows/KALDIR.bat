@@ -1,4 +1,5 @@
 @echo off
+REM SPDX-License-Identifier: GPL-3.0-only
 chcp 65001 >nul
 title Azra OCR - Kaldir
 echo Azra uygulamasi, modelleri ve qwen3:14b ceviri modeli silinecek.
