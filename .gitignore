@@ -1,0 +1,7 @@
+venv/
+kraken-venv/
+model/
+ciktilar/
+*_ocr/
+__pycache__/
+*.pyc

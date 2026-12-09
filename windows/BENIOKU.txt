@@ -1,0 +1,37 @@
+AZRA OSMANLICA OCR - WINDOWS KURULUMU
+=====================================
+
+Ne yapar: Osmanlıca (Arap harfli) belge görsellerini/PDF'lerini okur (Kraken satır bulma +
+Azra 1-Mini OCR modeli) ve günümüz Türkçesine çevirir (yerel qwen3:14b veya Claude API).
+
+GEREKSİNİMLER
+- Windows 10 (22H2) veya Windows 11, 64 bit
+- En az 16 GB RAM, ~30 GB boş disk
+- İnternet bağlantısı (kurulum ~20 GB indirir)
+- Önerilen: NVIDIA ekran kartı (8 GB+ bellek) ve güncel NVIDIA Windows sürücüsü.
+  Ekran kartı yoksa CPU ile çalışır ama çok yavaştır.
+
+KURULUM
+1. Bu klasörü bir yere çıkartın (ör. Belgeler\AzraOCR).
+2. KUR.bat'a çift tıklayın, yönetici iznini onaylayın.
+3. WSL ilk kez kuruluyorsa bilgisayarı yeniden başlatmanız istenir; yeniden başlattıktan
+   sonra KUR.bat'ı tekrar çalıştırın.
+   Ubuntu sizden kullanıcı adı/parola isterse bir tane oluşturun, pencereyi kapatıp
+   KUR.bat'ı tekrar çalıştırın.
+4. Kurulum bitince "KURULUM TAMAMLANDI" yazar.
+
+KULLANIM
+- BASLAT.bat: arabirimi açar (tarayıcıda http://127.0.0.1:7860).
+- 1. sayfa: PDF/görsel yükleyin, "Oku". Metni düzeltebilirsiniz.
+- 2. sayfa: çeviri motorunu seçip "Çevir".
+  Claude API için https://console.anthropic.com adresinden API anahtarı alın (ücretlidir).
+- Çıktılar Ubuntu içinde /opt/azra/ciktilar altında; ayrıca arabirimden indirilebilir.
+
+KALDIRMA
+- KALDIR.bat: uygulamayı ve modelleri siler.
+
+NOTLAR
+- Program WSL2 (Windows içindeki Linux) üzerinde çalışır, çünkü satır bulma aracı Kraken
+  Windows'u doğrudan desteklemiyor.
+- Model satır satır eğitilmiştir; temiz matbu (Nesih) belgelerde iyi, müsvedde el
+  yazısında zayıf sonuç verir. Çeviriyi mutlaka kontrol edin.
